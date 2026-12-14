@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: recolia
+      POSTGRES_USER: recolia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recolia -d recolia"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks: [internal]
+  api:
+    build: {context: ., target: api}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://recolia:${POSTGRES_PASSWORD}@db:5432/recolia
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      WHATSAPP_SESSION_PATH: /app/.wwebjs_auth
+    volumes: [whatsapp_session:/app/.wwebjs_auth]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [internal]
+  web:
+    build: {context: ., target: web}
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-8080}:80"]
+    depends_on: [api]
+    networks: [internal]
+volumes:
+  postgres_data:
+  whatsapp_session:
+networks:
+  internal:
+    driver: bridge
