@@ -51,7 +51,7 @@ Open http://localhost:8080 and http://localhost:8080/admin. The admin account is
 ## API
 Public: `GET /api/health`, `GET /api/products`, `POST /api/orders`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`.
 
-Admin: `GET /api/admin/stats`, `GET /api/admin/orders`, `GET /api/admin/products`, `PATCH /api/admin/products/:id`, `PATCH /api/admin/orders/:id/status`.
+Admin: `GET /api/admin/stats`, `GET /api/admin/orders`, `GET /api/admin/products`, `POST /api/admin/products`, `PATCH /api/admin/products/:id`, `PATCH /api/admin/orders/:id/status`.
 
 ## MVP scope / remaining work
 Online payment, carrier integration, product image uploads, full product CRUD UI, order detail drawer, audit history, admin user management/MFA, background WhatsApp queue/retry, versioned DB migrations and deployment to a production host remain future work. Delivery price is currently a demo value (15 MAD); verify actual business pricing before launch.
