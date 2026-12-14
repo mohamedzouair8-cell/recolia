@@ -7,6 +7,8 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,3 +19,7 @@ jobs:
       - run: npm test
       - name: Validate Compose
         run: touch .env && POSTGRES_PASSWORD=ci_password docker compose config --quiet
+      - name: Build API image
+        run: docker build --target api -t recolia-api:ci .
+      - name: Build web image
+        run: docker build --target web -t recolia-web:ci .
